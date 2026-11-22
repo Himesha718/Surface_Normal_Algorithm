@@ -60,7 +60,7 @@ def get_surface_normal(P1, P2, P3):
    if normal[2] < 0:
       normal = -normal
 
-      return normal
+   return normal
 
 # Function 4 - Calculating the drill misalignment
 
