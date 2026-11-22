@@ -64,49 +64,49 @@ def get_surface_normal(P1, P2, P3):
 
 # Function 4 - Calculating the drill misalignment
 
-   def get_drill_misalignment(surface_normal):
+def get_drill_misalignment(surface_normal):
       
-       # note to self. Drill direction is x=0, y=0, z=1
-       drill_direction = np.array([0.0,0.0,1.0])
+    # note to self. Drill direction is x=0, y=0, z=1
+    drill_direction = np.array([0.0,0.0,1.0])
 
-       # Dot product here should give the angle between the drill axis and the surface normal
+    # Dot product here should give the angle between the drill axis and the surface normal
 
-       dot_product = np.dot(surface_normal,drill_direction)
+    dot_product = np.dot(surface_normal,drill_direction)
        
-       # Prevent any rounding errors:
-       dot_product = np.clip(dot_product, -1.0, 1.0)
+    # Prevent any rounding errors:
+    dot_product = np.clip(dot_product, -1.0, 1.0)
 
-       #calculating the angle of misalignment
-       angle_rad = math.acos(dot_product)    # Rads first :)
-       angle_deg = math.degrees(angle_rad)
+    #calculating the angle of misalignment
+    angle_rad = math.acos(dot_product)    # Rads first :)
+    angle_deg = math.degrees(angle_rad)
 
-       ######   Working out tilt direction
-       x_normal = surface_normal[0]
-       y_normal = surface_normal[1]
+    ######   Working out tilt direction
+    x_normal = surface_normal[0]
+    y_normal = surface_normal[1]
 
-       # using atan2 to show direction around the drill axis by looing at x and y
+    # using atan2 to show direction around the drill axis by looing at x and y
 
-       tilt_direction = math.degrees(math.atan2(y_normal,x_normal))
+    tilt_direction = math.degrees(math.atan2(y_normal,x_normal))
 
-       if tilt_direction < 0:
+    if tilt_direction < 0:
 
           tilt_direction = tilt_direction + 360   # Converts any negative angles to positive
 
     ## Deriving axis the drill should rotate around (correction axis)
-       correction_axis = np.cross(drill_direction,surface_normal)
-       correction_length = np.linalg.norm(correction_axis)
+    correction_axis = np.cross(drill_direction,surface_normal)
+    correction_length = np.linalg.norm(correction_axis)
 
-       #for the case when the drill is not misaligned:
-       if correction_length != 0:
+    #for the case when the drill is not misaligned:
+    if correction_length != 0:
 
         correction_axis = (correction_axis/correction_length)
 
-       else:
+    else:
 
         correction_axis = np.array([0.0,0.0,0.0])
 
 
-       return angle_deg, tilt_direction, correction_axis
+    return angle_deg, tilt_direction, correction_axis
    
    
    
